@@ -3,105 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mentes em Movimento - Cursos Livres</title>
+<title>Mentes em Movimento - Incluir para Desenvolver</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f6f0ff;margin:0;padding:0;color:#222}
-header{background:#6a1b9a;color:#fff;padding:24px 16px;text-align:center}
-header h1{margin:0;font-size:28px}header p{margin:6px 0 0}
-.wrap{max-width:900px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f6f0ff;margin:0;color:#222}
+header{background:#6a1b9a;color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0}
+nav{background:#fff;padding:10px;text-align:center;position:sticky;top:0;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:10}
+nav button{border:0;background:#f3e5f5;color:#4a0072;padding:10px 14px;border-radius:20px;margin:3px;font-weight:bold;cursor:pointer}
+nav button.ativo{background:#6a1b9a;color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .card h2{margin:0 0 6px;color:#4a0072}.tag{background:#e1bee7;color:#4a0072;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
 .btn{background:#6a1b9a;color:#fff;border:0;padding:14px 18px;border-radius:12px;width:100%;font-weight:bold;font-size:16px;cursor:pointer}
 .btn2{background:#fff;color:#6a1b9a;border:2px solid #6a1b9a;padding:12px;border-radius:12px;width:100%;font-weight:bold;cursor:pointer}
 input{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;margin:6px 0;font-size:15px}
 .hidden{display:none}.ok{background:#e8f5e9;border:1px solid #a5d6a7;padding:12px;border-radius:12px}
-.qr{width:200px;height:200px;background:#fff;border:2px dashed #6a1b9a;margin:12px auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13px}
+.qr{width:220px;height:220px;background:#fff;border:2px dashed #6a1b9a;margin:12px auto;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13px}
 footer{text-align:center;padding:20px;color:#666;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>MENTES EM MOVIMENTO</h1>
-<p>Incluir para Desenvolver</p>
-<p>Cada mente tem seu ritmo, cada criança tem seu potencial!</p>
-</header>
-<div class="wrap" id="tela-inicial">
-<div class="card">
-<span class="tag">CURSO LIVRE • 40h</span>
-<h2>AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI</h2>
-<p>4 módulos • Avaliação • Certificado A4 frente e verso</p>
-<p><b>R$ 49,90</b></p>
-<button class="btn" onclick="inscrever('AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI',49.90)">Inscrever-se</button>
+<header><h1>MENTES EM MOVIMENTO</h1><p>Incluir para Desenvolver</p><p>Cada mente tem seu ritmo, cada criança tem seu potencial!</p></header>
+<nav>
+<button class="ativo" onclick="aba('inicio',this)">Início</button>
+<button onclick="aba('biblioteca',this)">Biblioteca</button>
+<button onclick="aba('documentos',this)">Documentos</button>
+<button onclick="aba('pasta',this)">Pasta de Atividades</button>
+<button onclick="aba('alunos',this)">Cadastro de Aluno</button>
+<button onclick="aba('cursos',this)">Curso Livre</button>
+</nav>
+<div class="wrap" id="aba-inicio"><div class="card"><h2>Bem-vindo à Mentes em Movimento</h2><p>Escolha uma pasta acima: Biblioteca, Documentos, Pasta de Atividades, Cadastro de Aluno ou Curso Livre.</p><p>Para comprar um curso, clique em <b>Curso Livre</b>.</p></div></div>
+<div class="wrap hidden" id="aba-biblioteca"><div class="card"><h2>Biblioteca</h2><p>Todas as atividades • Até 1000 atividades • Sem duplicadas</p><div class="grid"><div class="card">Linguagem</div><div class="card">Matemática</div><div class="card">Coordenação Motora</div><div class="card">Vida Diária</div></div></div></div>
+<div class="wrap hidden" id="aba-documentos"><div class="card"><h2>Documentos</h2><p>10 modelos, todos editáveis:</p><div class="grid"><div class="card">PEI</div><div class="card">PAEE</div><div class="card">Estudo de Caso</div><div class="card">Hipótese</div><div class="card">Anamnese</div><div class="card">Ficha de Identificação</div><div class="card">Relatório</div><div class="card">Ficha de Matrícula</div><div class="card">Termo</div><div class="card">Parecer</div></div></div></div>
+<div class="wrap hidden" id="aba-pasta"><div class="card"><h2>Pasta de Atividades</h2><p>Atividades salvas por pasta, para imprimir em qualquer dispositivo.</p><div class="grid"><div class="card">Pasta Linguagem</div><div class="card">Pasta Matemática</div><div class="card">Pasta Coordenação</div><div class="card">Pasta Vida Diária</div></div></div></div>
+<div class="wrap hidden" id="aba-alunos"><div class="card"><h2>Cadastro de Aluno</h2><input placeholder="Nome completo do aluno"><input placeholder="CPF do aluno"><input placeholder="Escola"><input placeholder="Link do Drive com imagens / PDFs"><button class="btn">Salvar aluno</button></div></div>
+<div class="wrap hidden" id="aba-cursos">
+<div class="card"><span class="tag">CURSO LIVRE • 40h • R$ 49,90</span><h2>AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI</h2><p>4 módulos • 4 avaliações • Certificado A4 frente e verso</p><button class="btn" onclick="inscrever('AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI',49.90,4)">Inscrever-se</button></div>
+<div class="card"><span class="tag">CURSO LIVRE • 20h • R$ 8,00</span><h2>Ética, Postura e Conduta do Profissional de Apoio</h2><p>2 módulos • Avaliação • Certificado</p><button class="btn" onclick="inscrever('Ética, Postura e Conduta do Profissional de Apoio',8.00,2)">Inscrever-se</button></div>
+<div class="card"><span class="tag">CURSO LIVRE • 20h • R$ 8,00</span><h2>Adaptação Curricular na Prática</h2><p>2 módulos • Avaliação • Certificado</p><button class="btn" onclick="inscrever('Adaptação Curricular na Prática',8.00,2)">Inscrever-se</button></div>
+<div class="card"><span class="tag">CURSO LIVRE • 20h • R$ 8,00</span><h2>Autismo e Inclusão Escolar</h2><p>2 módulos • Avaliação • Certificado</p><button class="btn" onclick="inscrever('Autismo e Inclusão Escolar',8.00,2)">Inscrever-se</button></div>
 </div>
-<div class="card">
-<span class="tag">CURSO LIVRE • 20h</span>
-<h2>Ética, Postura e Conduta do Profissional de Apoio</h2>
-<p>2 módulos • Avaliação • Certificado</p>
-<p><b>R$ 8,00</b> • Teste R$ 0,01</p>
-<button class="btn" onclick="inscrever('Ética, Postura e Conduta do Profissional de Apoio',8.00)">Inscrever-se</button>
-</div>
-<div class="card">
-<span class="tag">CURSO LIVRE • 20h</span>
-<h2>Adaptação Curricular na Prática</h2>
-<p>2 módulos • Avaliação • Certificado</p>
-<p><b>R$ 8,00</b></p>
-<button class="btn" onclick="inscrever('Adaptação Curricular na Prática',8.00)">Inscrever-se</button>
-</div>
-</div>
-<div class="wrap hidden" id="tela-inscricao">
-<div class="card">
-<h2 id="curso-nome">Inscrição</h2>
-<input id="nome" placeholder="Nome completo">
-<input id="cpf" placeholder="CPF">
-<button class="btn" onclick="confirmarInscricao()">Confirmar inscrição e abrir módulos</button>
-<button class="btn2" onclick="voltar()">Voltar</button>
-</div>
-</div>
-<div class="wrap hidden" id="tela-curso">
-<div class="card">
-<h2 id="curso-aberto">Curso</h2>
-<p id="progresso">Progresso: 0% • 0/2 módulos lidos • 0/2 avaliações</p>
-<button class="btn" onclick="lerModulo(1)">Ler Módulo 1</button>
-<button class="btn" onclick="lerModulo(2)" style="margin-top:8px">Ler Módulo 2</button>
-<div id="modulo-texto" class="hidden" style="margin-top:12px;background:#f9f5ff;padding:12px;border-radius:10px">
-<p><b>Conteúdo do módulo:</b> Conteúdo da apostila em tela cheia.</p>
-<button class="btn" onclick="fazerAvaliacao()">Fazer avaliação</button>
-</div>
-</div>
-</div>
-<div class="wrap hidden" id="tela-avaliacao">
-<div class="card">
-<h2>Avaliação</h2>
-<p>10 perguntas • Precisa de 70% para aprovar</p>
-<button class="btn" onclick="irPagamento()">Finalizar avaliação e ir para pagamento</button>
-</div>
-</div>
-<div class="wrap hidden" id="tela-pagamento">
-<div class="card">
-<h2>PAGAMENTO COM CERTIFICADO</h2>
-<p id="pag-valor">Valor: R$ 0,00</p>
-<div class="qr">QR CODE PIX<br>CORA<br>44.009.446/0001-52</div>
-<p>Pix Copia e Cola:</p>
-<input readonly value="00020126580014br.gov.bcb.pix01364400944600015252040000530398654040.015802BR5913MENTES EM MOVIMENTO6009SAO PAULO62070503***6304">
-<p id="status-pag" style="font-weight:bold;color:#b71c1c">Status: AGUARDANDO PAGAMENTO...</p>
-<button class="btn" onclick="verificarPagamento()">Verificar pagamento</button>
-<div id="certificado" class="hidden ok" style="margin-top:12px">
-<p><b>Pagamento confirmado! Certificado liberado!</b></p>
-<button class="btn" onclick="alert('Certificado A4 frente e verso pronto para baixar!')">Baixar Certificado</button>
-</div>
-</div>
-</div>
+<div class="wrap hidden" id="tela-inscricao"><div class="card"><h2 id="curso-nome">Inscrição</h2><input id="nome" placeholder="Nome completo"><input id="cpf" placeholder="CPF"><button class="btn" onclick="confirmarInscricao()">Confirmar inscrição e abrir módulos</button><button class="btn2" onclick="voltarCursos()">Voltar</button></div></div>
+<div class="wrap hidden" id="tela-curso"><div class="card"><h2 id="curso-aberto">Curso</h2><p id="progresso">Progresso: 0%</p><div id="botoes-modulos"></div><div id="modulo-texto" class="hidden" style="margin-top:12px;background:#f9f5ff;padding:12px;border-radius:10px"><p><b>Apostila em tela cheia:</b> Conteúdo completo do módulo.</p><button class="btn" onclick="fazerAvaliacao()">Fazer avaliação - 10 perguntas</button></div></div></div>
+<div class="wrap hidden" id="tela-avaliacao"><div class="card"><h2>Avaliação — 10 perguntas</h2><p>Precisa de 70% para aprovar.</p><button class="btn" onclick="irPagamento()">Finalizar avaliação e ir para pagamento</button></div></div>
+<div class="wrap hidden" id="tela-pagamento"><div class="card"><h2>PAGAMENTO COM CERTIFICADO</h2><p id="pag-valor">Valor: R$ 0,00</p><div class="qr">QR CODE PIX<br>CORA<br>44.009.446/0001-52</div><p>Pix Copia e Cola — só copiar:</p><input readonly value="00020126580014br.gov.bcb.pix01364400944600015252040000530398654040.015802BR5913MENTES EM MOVIMENTO6009SAO PAULO62070503***6304"><p id="status-pag" style="font-weight:bold;color:#b71c1c">Status: AGUARDANDO PAGAMENTO...</p><button class="btn" onclick="verificarPagamento()">Verificar pagamento</button><div id="certificado" class="hidden ok" style="margin-top:12px"><p><b>Pagamento confirmado! Certificado do curso liberado!</b></p><p id="cert-dados"></p><button class="btn" onclick="alert('Certificado A4 frente e verso pronto para baixar!')">Baixar Certificado do Curso</button></div><p style="font-size:13px">WhatsApp (82) 9 8116-3903</p></div></div>
 <footer>Plataforma: MENTES EM MOVIMENTO — INCLUIR PARA DESENVOLVER<br>CERTIFICADO EM CONFORMIDADE COM O DECRETO FEDERAL Nº 5.154/2004</footer>
 <script>
-let cursoAtual="";let valorAtual=0;
-function inscrever(curso,valor){cursoAtual=curso;valorAtual=valor;document.getElementById('curso-nome').innerText='Inscrição - '+curso;mostrar('tela-inscricao');}
-function confirmarInscricao(){let n=document.getElementById('nome').value;let c=document.getElementById('cpf').value;if(!n||!c){alert('Preencha nome completo e CPF');return;}document.getElementById('curso-aberto').innerText=cursoAtual;mostrar('tela-curso');}
-function lerModulo(n){document.getElementById('modulo-texto').classList.remove('hidden');document.getElementById('progresso').innerText='Progresso: 50% • 1/2 módulos lidos • 0/2 avaliações';}
-function fazerAvaliacao(){mostrar('tela-avaliacao');}
-function irPagamento(){document.getElementById('pag-valor').innerText='Valor: R$ '+valorAtual.toFixed(2).replace('.',',');mostrar('tela-pagamento');}
-function verificarPagamento(){document.getElementById('status-pag').innerText='Status: Verificando no Supabase...';setTimeout(()=>{document.getElementById('status-pag').innerText='Status: PAGO';document.getElementById('certificado').classList.remove('hidden');},1000);}
-function voltar(){mostrar('tela-inicial');}
-function mostrar(id){['tela-inicial','tela-inscricao','tela-curso','tela-avaliacao','tela-pagamento'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
+let cursoAtual="";let valorAtual=0;let totalModulos=4;let nomeAluno="";
+function aba(id,btn){['inicio','biblioteca','documentos','pasta','alunos','cursos','tela-inscricao','tela-curso','tela-avaliacao','tela-pagamento'].forEach(x=>{let e=document.getElementById(x.startsWith('tela')?x:'aba-'+x); if(e) e.classList.add('hidden');});let alvo=document.getElementById('aba-'+id); if(alvo) alvo.classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('ativo'));if(btn) btn.classList.add('ativo');window.scrollTo(0,0);}
+function inscrever(curso,valor,mods){cursoAtual=curso;valorAtual=valor;totalModulos=mods;document.getElementById('curso-nome').innerText='Inscrição - '+curso;['aba-inicio','aba-biblioteca','aba-documentos','aba-pasta','aba-alunos','aba-cursos','tela-curso','tela-avaliacao','tela-pagamento'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById('tela-inscricao').classList.remove('hidden');window.scrollTo(0,0);}
+function confirmarInscricao(){let n=document.getElementById('nome').value;let c=document.getElementById('cpf').value;if(!n||!c){alert('Preencha nome completo e CPF');return;}nomeAluno=n;document.getElementById('curso-aberto').innerText=cursoAtual;document.getElementById('progresso').innerText='Progresso: 0% • 0/'+totalModulos+' módulos lidos • 0/'+totalModulos+' avaliações';let b='';for(let i=1;i<=totalModulos;i++){b+='<button class="btn" style="margin-top:8px" onclick="lerModulo('+i+')">Ler Módulo '+i+'</button>';}document.getElementById('botoes-modulos').innerHTML=b;document.getElementById('tela-inscricao').classList.add('hidden');document.getElementById('tela-curso').classList.remove('hidden');}
+function lerModulo(n){document.getElementById('modulo-texto').classList.remove('hidden');document.getElementById('progresso').innerText='Progresso: 50% • 1/'+totalModulos+' módulos lidos';}
+function fazerAvaliacao(){document.getElementById('tela-curso').classList.add('hidden');document.getElementById('tela-avaliacao').classList.remove('hidden');}
+function irPagamento(){document.getElementById('pag-valor').innerText='Valor: R$ '+valorAtual.toFixed(2).replace('.',',');document.getElementById('tela-avaliacao').classList.add('hidden');document.getElementById('tela-pagamento').classList.remove('hidden');}
+function verificarPagamento(){document.getElementById('status-pag').innerText='Status: Verificando no Supabase...';setTimeout(()=>{document.getElementById('status-pag').innerText='Status: PAGO';document.getElementById('cert-dados').innerText='Certificado de: '+nomeAluno+' • Curso: '+cursoAtual;document.getElementById('certificado').classList.remove('hidden');},1000);}
+function voltarCursos(){document.getElementById('tela-inscricao').classList.add('hidden');document.getElementById('aba-cursos').classList.remove('hidden');}
 </script>
 </body>
 </html>
