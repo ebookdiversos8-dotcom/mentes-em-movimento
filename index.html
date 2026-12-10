@@ -9,7 +9,7 @@
 header{background:#fff;padding:14px;text-align:center;border-bottom:4px solid #7b2ff7}
 header img{width:110px;height:110px;border-radius:50%;object-fit:cover}
 h1{font-size:22px;color:#1e3a8a;margin:8px 0 2px}.slogan{color:#555}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#1e3a8a;padding:10px;position:sticky;top:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#1e3a8a;padding:10px}
 nav button{background:#fff;border:0;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 nav button.active{background:#facc15}
 main{max-width:1000px;margin:0 auto;padding:16px}
@@ -22,62 +22,53 @@ button.btn{background:#7b2ff7;color:#fff;border:0;padding:12px 18px;border-radiu
 .tag{font-size:12px;background:#eef;color:#1e3a8a;padding:3px 8px;border-radius:20px;display:inline-block}
 .pix{background:#fffbe6;border:2px dashed #d97706;padding:14px;border-radius:12px}
 .cert{background:#fff;border:3px solid #1e3a8a;padding:20px;text-align:center;border-radius:12px}
-.hidden{display:none}
+.hidden{display:none!important}
 footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
 <body>
-
 <header>
 <img src="logo.png" onerror="this.style.display='none'">
 <h1>Mentes em Movimento — Incluir para Desenvolver</h1>
 <div class="slogan">Cada mente tem seu ritmo, cada criança tem seu potencial!</div>
-<div id="userBar" style="margin-top:8px;font-weight:bold">Olá, seja bem-vinda! Entre para usar a plataforma.</div>
+<div id="userBar" style="margin-top:8px;font-weight:bold">Entre para usar a plataforma.</div>
 </header>
 
-<nav>
-<button onclick="show('login')" id="b-login">ACESSO</button>
+<nav id="menuPrincipal" class="hidden">
 <button onclick="show('inicio')" id="b-inicio">Início</button>
 <button onclick="show('biblioteca')" id="b-biblioteca">Biblioteca</button>
 <button onclick="show('documentos')" id="b-documentos">Documentos</button>
 <button onclick="show('atividades')" id="b-atividades">Pasta de Atividades</button>
 <button onclick="show('alunos')" id="b-alunos">Cadastro de Aluno</button>
 <button onclick="show('cursos')" id="b-cursos">Curso Livre</button>
+<button onclick="sair()" style="background:#ffdddd">Sair</button>
 </nav>
 
 <main>
-
-<!-- ============ ACESSO / INTERFACE ============ -->
 <section id="login">
-<div class="card">
-<h2>ACESSO</h2>
-<p>Entre para usar a plataforma</p>
-<p>Sem e-mail e senha, os cursos ficam só na prévia. Entre ou faça seu cadastro para abrir os módulos e o pagamento.</p>
-<button class="btn" onclick="entrar()">Entrar</button>
-<button class="btn btn2" onclick="document.getElementById('cad').classList.toggle('hidden')">Fazer cadastro</button>
-<div id="cad" class="hidden">
+<div class="card" style="max-width:480px;margin:30px auto">
+<h2 style="text-align:center">ACESSO</h2>
+<p style="text-align:center">Entre para usar a plataforma</p>
+<label>E-mail</label><input id="loginEmail" placeholder="Seu e-mail">
+<label>Senha</label><input type="password" id="loginSenha" placeholder="Sua senha">
+<button class="btn" style="width:100%" onclick="entrar()">Entrar</button>
+<p style="text-align:center;margin:14px 0 6px">Não tem conta?</p>
+<button class="btn btn2" style="width:100%" onclick="document.getElementById('cad').classList.toggle('hidden')">Fazer cadastro</button>
+<div id="cad" class="hidden" style="margin-top:14px">
 <h3>Fazer cadastro</h3>
-<input id="regNome" placeholder="Nome completo">
-<input id="regCpf" placeholder="CPF (obrigatório para o certificado)">
-<input id="regEmail" placeholder="E-mail">
-<input type="password" id="regSenha" placeholder="Senha">
-<input type="password" placeholder="Confirmar senha">
+<input id="regNome" placeholder="Nome completo *">
+<input id="regCpf" placeholder="CPF (obrigatório para o certificado) *">
+<input id="regEmail" placeholder="E-mail *">
+<input type="password" id="regSenha" placeholder="Senha *">
+<input type="password" id="regSenha2" placeholder="Confirmar senha *">
 <input placeholder="Escola (opcional)">
-<button class="btn" onclick="cadastrar()">Cadastrar</button>
-<p>Já tem conta? Entrar</p>
+<button class="btn" style="width:100%" onclick="cadastrar()">Cadastrar</button>
 </div>
-<p><small>Acesso válido nesta sessão. Ao trocar de aba, você continua logada.</small></p>
 </div>
 </section>
 
-<!-- ============ INICIO ============ -->
 <section id="inicio" class="hidden">
-<div class="card">
-<h2>Cada mente aprende do seu jeito.</h2>
-<p>Materiais, atividades, documentos e cursos livres em um só lugar.</p>
-<button class="btn" onclick="show('cursos')">Explorar Curso Livre</button>
-<button class="btn btn2" onclick="show('atividades')">Ver atividades</button>
-</div>
+<div class="card"><h2 id="boasVindas">Cada mente aprende do seu jeito.</h2><p>Materiais, atividades, documentos e cursos livres em um só lugar.</p><button class="btn" onclick="show('cursos')">Explorar Curso Livre</button> <button class="btn btn2" onclick="show('atividades')">Ver atividades</button></div>
 <div class="card"><h3>Suas pastas</h3><div class="grid">
 <div class="item"><b>Biblioteca</b><br>99 arquivos • 68 com imagem<br><button class="btn" onclick="show('biblioteca')">Abrir pasta</button></div>
 <div class="item"><b>Documentos</b><br>10 documentos AEE + Ficha de Avaliação<br><button class="btn" onclick="show('documentos')">Abrir pasta</button></div>
@@ -87,178 +78,49 @@ footer{text-align:center;padding:20px;color:#666}
 </div></div>
 </section>
 
-<!-- ============ BIBLIOTECA ============ -->
 <section id="biblioteca" class="hidden">
-<div class="card"><h2>BIBLIOTECA — Biblioteca</h2><p>99 arquivos • 68 com imagem</p>
-<div class="pix"><b>Drive da Biblioteca</b><br>Acesso rápido ao acervo compartilhado. Este é o único link do Drive nesta plataforma.<br><button class="btn" onclick="alert('Abrir Drive da Biblioteca')">Abrir Drive da Biblioteca</button></div></div>
-<div id="bibList" class="grid"></div>
+<div class="card"><h2>BIBLIOTECA</h2><p>99 arquivos • 68 com imagem</p><div class="pix"><b>Drive da Biblioteca</b><br>Este é o único link do Drive nesta plataforma.<br><button class="btn" onclick="alert('Abrir Drive da Biblioteca')">Abrir Drive da Biblioteca</button></div></div><div id="bibList" class="grid"></div>
 </section>
 
-<!-- ============ DOCUMENTOS ============ -->
 <section id="documentos" class="hidden">
-<div class="card"><h2>DOCUMENTOS — Documentos</h2>
-<p>PEI, PAEE, Estudo de Caso, Hipótese, Anamnese, Ficha de Identificação, Relatório, Ficha Mat, Termo, Parecer e Ficha de Avaliação. Selecione um documento para editar.</p>
-<label>Aluno: buscar por nome…</label>
-<input placeholder="Selecionar aluno cadastrado">
-<select id="selAluno"><option>Selecione um aluno…</option></select>
-<button class="btn" onclick="show('alunos')">Cadastrar aluno</button>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-<input placeholder="Nome do aluno"><input placeholder="Data de nascimento"><input placeholder="Escola"><input placeholder="Turma / Ano"><input placeholder="Responsável"><input placeholder="Telefone"><input placeholder="Diagnóstico / CID (opcional)">
-</div>
-<p><small>Os campos acima preenchem este documento automaticamente ao selecionar um aluno. Continue editável para corrigir, se precisar.</small></p></div>
-<div id="docList"></div>
-<div class="card"><h3>Ficha de Avaliação Psicopedagógica e Neurodesenvolvimento</h3>
-<p>Edição local • o foco permanece no campo enquanto você digita.</p>
-<p><b>Dados do estudante</b></p>
-<input placeholder="Nome do aluno"><input placeholder="Data de nascimento"><input placeholder="Idade - Ex.: 8 anos"><input placeholder="Escola"><input placeholder="Responsável"><input placeholder="Data da avaliação"><input placeholder="Avaliador">
-<p><b>Indicadores observados</b> — TDAH • TEA • Dislexia • Discalculia • Disgrafia</p>
-<textarea placeholder="Seção TDAH — Atenção, impulsividade, organização, estratégias observadas…"></textarea>
-<textarea placeholder="Seção TEA — Comunicação, interação social, interesses, rotina…"></textarea>
-<textarea placeholder="Outras especialidades"></textarea>
-<textarea placeholder="PEI — Plano Educacional Individualizado — Metas, adaptações, recursos e responsáveis…"></textarea>
-<textarea placeholder="Parecer — Escreva o parecer com os pontos principais, encaminhamentos e próximos passos…"></textarea>
-<p>✓ Digitação livre: o foco permanece no campo enquanto você escreve. As alterações ficam salvas nesta sessão.</p></div>
+<div class="card"><h2>DOCUMENTOS</h2><p>PEI, PAEE, Estudo de Caso, Hipótese, Anamnese, Ficha de Identificação, Relatório, Ficha Mat, Termo, Parecer e Ficha de Avaliação.</p><label>Aluno:</label><select id="selAluno"><option>Selecione um aluno…</option></select><button class="btn" onclick="show('alunos')">Cadastrar aluno</button></div><div id="docList"></div>
+<div class="card"><h3>Ficha de Avaliação Psicopedagógica e Neurodesenvolvimento</h3><input placeholder="Nome do aluno"><input placeholder="Data de nascimento"><input placeholder="Idade - Ex.: 8 anos"><input placeholder="Escola"><input placeholder="Responsável"><input placeholder="Data da avaliação"><input placeholder="Avaliador"><p><b>Indicadores observados</b> — TDAH • TEA • Dislexia • Discalculia • Disgrafia</p><textarea placeholder="Seção TDAH"></textarea><textarea placeholder="Seção TEA"></textarea><textarea placeholder="Outras especialidades"></textarea><textarea placeholder="PEI"></textarea><textarea placeholder="Parecer"></textarea></div>
 </section>
 
-<!-- ============ PASTA DE ATIVIDADES ============ -->
-<section id="atividades" class="hidden">
-<div class="card"><h2>PASTA DE ATIVIDADES — Pasta de Atividades (100)</h2><p>Todas as 100 atividades visíveis abaixo.</p></div>
-<div id="atvList" class="grid"></div>
-</section>
+<section id="atividades" class="hidden"><div class="card"><h2>PASTA DE ATIVIDADES (100)</h2><p>Todas as 100 atividades visíveis abaixo.</p></div><div id="atvList" class="grid"></div></section>
 
-<!-- ============ CADASTRO DE ALUNO ============ -->
-<section id="alunos" class="hidden">
-<div class="card"><h2>PASTA • CADASTRO DE ALUNO</h2>
-<p>Cadastre uma vez e use nos documentos. Os dados ficam salvos nesta sessão e não somem ao trocar de pasta.</p>
-<p><b>Cadastro de Aluno — <span id="totalAlunos">0</span> aluno(s) cadastrado(s) • clique para abrir a pasta</b></p>
-<input id="aNome" placeholder="Nome completo do aluno *">
-<input placeholder="Data de nascimento"><input placeholder="CPF (opcional)"><input placeholder="Escola"><input placeholder="Turma / Ano"><input placeholder="Nome do responsável"><input placeholder="Telefone do responsável"><input placeholder="Diagnóstico / CID (opcional)">
-<textarea placeholder="Observações"></textarea>
-<button class="btn" onclick="salvarAluno()">Salvar aluno</button>
-<h3>Alunos cadastrados</h3><div id="listaAlunos">Nenhum aluno cadastrado ainda. Preencha o formulário acima e clique em Salvar aluno.</div>
-</div>
-</section>
+<section id="alunos" class="hidden"><div class="card"><h2>CADASTRO DE ALUNO</h2><p><b><span id="totalAlunos">0</span> aluno(s) cadastrado(s)</b></p><input id="aNome" placeholder="Nome completo do aluno *"><input placeholder="Data de nascimento"><input placeholder="CPF (opcional)"><input placeholder="Escola"><input placeholder="Turma / Ano"><input placeholder="Nome do responsável"><input placeholder="Telefone do responsável"><input placeholder="Diagnóstico / CID (opcional)"><textarea placeholder="Observações"></textarea><button class="btn" onclick="salvarAluno()">Salvar aluno</button><h3>Alunos cadastrados</h3><div id="listaAlunos">Nenhum aluno cadastrado ainda.</div></div></section>
 
-<!-- ============ CURSO LIVRE ============ -->
 <section id="cursos" class="hidden">
-<div class="card"><h2>PASTA CURSO LIVRE — Curso Livre</h2><p>40 cursos. Escolha um curso e clique em Inscreva-se.</p>
-<p><b>Como testar — dentro da plataforma:</b> Entre em um curso abaixo e inscreva-se com nome completo e CPF. Leia os módulos, marque como lida e responda a avaliação. Com média de pelo menos 70%, clique em “Emitir certificado — Abrir pagamento”. Na página de pagamento, use o QR ou o Pix Copia e Cola — que é só o CNPJ 44.009.446/0001-52 — e clique em “Já paguei — Confirmar pagamento”. Só com o status Pago o certificado é liberado.</p>
-<button class="btn" onclick="abrirCurso(9)">Testar curso 9 — Ética</button>
-<button class="btn btn2" onclick="abrirCurso(22)">Testar curso 22 — AEE na Prática</button></div>
-
-<div class="card" style="background:#1e3a8a;color:#fff;text-align:center">
-<h2 style="color:#fff">CURSO PRINCIPAL • DISPONÍVEL</h2>
-<h3 style="color:#fff">AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI</h3>
-<button class="btn btn2" onclick="abrirCurso(22)">Inscreva-se</button>
-<p>Só abre após a inscrição neste curso, com nome completo e CPF.</p></div>
-
-<div class="card"><p><b>Pasta Curso Livre — 40 cursos</b><br>
-1 módulo = 10h = 1 apostila + 1 avaliação com 10 questões. Valores por carga horária: até 40h = R$ 8,00 • 60h a 80h = R$ 10,00 • a partir de 100h = R$ 20,00. O valor exato de cada curso está no card do curso. Pagamento exclusivamente via Pix — Banco Cora — Agência: 0001 — Conta: 2475521-9 — Instituição: 403 - Cora SCFI — Chave Pix (CNPJ): 44.009.446/0001-52. Aprovação a partir de 7 pontos, ou seja, 70% de acerto. A nota final é a média das avaliações. Abaixo de 70%, o certificado fica bloqueado.</p>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
-<button onclick="filtrar('Todos')">Todos</button>
-<button onclick="filtrar('Apoio Escolar e Cuidador')">Apoio Escolar e Cuidador</button>
-<button onclick="filtrar('TEA e Neurodivergências')">TEA e Neurodivergências</button>
-<button onclick="filtrar('Práticas Pedagógicas e AEE')">Práticas Pedagógicas e AEE</button>
-<button onclick="filtrar('Deficiências Específicas e Altas Habilidades')">Deficiências Específicas</button>
-</div></div>
-
-<div id="cursoList" class="grid"></div>
-
-<div class="card"><h3>Lista dos 40 cursos da plataforma</h3><div id="lista40"></div></div>
-
-<div class="card"><h3>Como funciona o certificado?</h3>
-<ol>
-<li>Inscreva-se com nome completo e CPF. Esses dados vão para o certificado.</li>
-<li>Conclua todos os módulos do curso escolhido, na ordem do curso.</li>
-<li>Responda todas as avaliações. Cada avaliação tem 10 questões de marcar X (A, B, C ou D).</li>
-<li>Aprovação: a partir de 7 pontos, ou seja, 70% de acerto. A nota final é a média das avaliações. Abaixo de 70%, o certificado fica bloqueado. Exemplo: se a média for 6,9, o certificado fica bloqueado. Se for 7,0 ou mais, segue para o pagamento.</li>
-<li>Pagamento: depois da aprovação, clique em “Emitir certificado — Abrir pagamento” dentro do curso. A página de pagamento abre dentro da plataforma, com QR Code e Pix Copia e Cola que são só o CNPJ 44.009.446/0001-52. Pague exatamente o valor do curso, exclusivamente via Pix no app do banco, envie o comprovante pelo WhatsApp e clique em “Já paguei — Confirmar pagamento”. Só com o status Pago o Visualizar / Baixar Certificado é liberado.</li>
-</ol>
-<p><b>Valores — confira no card do curso antes de pagar:</b> Até 40h R$ 8,00 • 60h a 80h R$ 10,00 • A partir de 100h R$ 20,00. Se o valor no card for diferente da tabela, vale o valor do card.</p>
-<div class="pix"><b>Pagamento exclusivamente via Pix — Banco Cora</b><br>
-Agência: 0001 • Conta: 2475521-9 • Instituição: 403 - Cora SCFI<br>
-Nome da Empresa: 44.009.446 — Mentes em Movimento - MEI<br>
-PIX CNPJ: 44.009.446/0001-52<br><br>
-<label>Chave Pix, somente leitura</label>
-<input value="44.009.446/0001-52" readonly>
-<button class="btn" onclick="navigator.clipboard.writeText('44.009.446/0001-52');alert('Chave Pix copiada!')">Copiar chave Pix</button>
-<p>Campo somente leitura — a chave Pix não pode ser alterada.</p>
-<p>Envie o comprovante pelo WhatsApp: (82) 9 8116-3903</p>
-<button class="btn" onclick="window.open('https://wa.me/5582981163903','_blank')">Enviar comprovante no WhatsApp</button></div>
-<p>Certificado liberado a partir do pagamento. O certificado usa o nome e o CPF da inscrição e a carga horária do curso concluído. Antes de pagar, confira: curso, carga horária, módulos, valor, chave Pix, regra de 70% e nome/CPF da inscrição.</p></div>
-
+<div class="card"><h2>CURSO LIVRE</h2><p>40 cursos. Escolha um curso e clique em Inscreva-se.</p><button class="btn" onclick="abrirCurso(9)">Testar curso 9 — Ética</button> <button class="btn btn2" onclick="abrirCurso(22)">Testar curso 22 — AEE na Prática</button></div>
+<div class="card" style="background:#1e3a8a;color:#fff;text-align:center"><h2 style="color:#fff">CURSO PRINCIPAL • DISPONÍVEL</h2><h3 style="color:#fff">AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI</h3><button class="btn btn2" onclick="abrirCurso(22)">Inscreva-se</button></div>
+<div class="card"><p><b>40 cursos</b><br>1 módulo = 10h = 1 apostila + 1 avaliação com 10 questões. Valores: até 40h = R$ 8,00 • 60h a 80h = R$ 10,00 • a partir de 100h = R$ 20,00. Pagamento exclusivamente via Pix — Banco Cora — Agência: 0001 — Conta: 2475521-9 — Instituição: 403 - Cora SCFI — Chave Pix (CNPJ): 44.009.446/0001-52. Aprovação a partir de 7 pontos, ou seja, 70% de acerto.</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button onclick="filtrar('Todos')">Todos</button><button onclick="filtrar('Apoio Escolar e Cuidador')">Apoio Escolar e Cuidador</button><button onclick="filtrar('TEA e Neurodivergências')">TEA e Neurodivergências</button><button onclick="filtrar('Práticas Pedagógicas e AEE')">Práticas Pedagógicas e AEE</button><button onclick="filtrar('Deficiências Específicas e Altas Habilidades')">Deficiências Específicas</button></div></div>
+<div id="cursoList" class="grid"></div><div class="card"><h3>Lista dos 40 cursos</h3><div id="lista40"></div></div>
+<div class="card"><h3>Como funciona o certificado?</h3><ol><li>Inscreva-se com nome completo e CPF.</li><li>Conclua todos os módulos.</li><li>Responda todas as avaliações. Cada avaliação tem 10 questões.</li><li>Aprovação: a partir de 7 pontos, ou seja, 70% de acerto.</li><li>Pagamento: depois da aprovação, clique em “Emitir certificado — Abrir pagamento”. Pague exatamente o valor do curso via Pix, envie o comprovante pelo WhatsApp e clique em “Já paguei — Confirmar pagamento”. Só com o status Pago o certificado é liberado.</li></ol><div class="pix"><b>Pagamento exclusivamente via Pix — Banco Cora</b><br>Agência: 0001 • Conta: 2475521-9 • Instituição: 403 - Cora SCFI<br>PIX CNPJ: 44.009.446/0001-52<br><label>Chave Pix, somente leitura</label><input value="44.009.446/0001-52" readonly><button class="btn" onclick="navigator.clipboard.writeText('44.009.446/0001-52');alert('Chave Pix copiada!')">Copiar chave Pix</button><p>Envie o comprovante pelo WhatsApp: (82) 9 8116-3903</p><button class="btn" onclick="window.open('https://wa.me/5582981163903','_blank')">Enviar comprovante no WhatsApp</button></div></div>
 <div class="card" id="areaCurso"><h3 id="cursoAbertoTitulo">Selecione um curso acima para abrir</h3><div id="cursoAberto"></div></div>
 </section>
-
 </main>
 <footer>Mentes em Movimento • Incluir para Desenvolver<br>Cada mente tem seu ritmo, cada criança tem seu potencial!</footer>
-
 <script>
-const CURSOS=[
-{n:1,t:"Cuidador Escolar e Apoio à Inclusão",h:40,m:4,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:2,t:"Cuidador Escolar e Apoio à Inclusão - Completo",h:100,m:10,v:"R$ 20,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:3,t:"Atribuições do Profissional de Apoio Escolar (Lei Brasileira de Inclusão)",h:30,m:3,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:4,t:"Primeiros Socorros e Cuidados Básicos no Ambiente Escolar",h:30,m:3,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:5,t:"Higiene, Alimentação e Locomoção de Alunos com Deficiência",h:20,m:2,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:6,t:"Mediação Escolar e Acompanhamento Terapêutico",h:60,m:6,v:"R$ 10,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:7,t:"Cuidador de Crianças com TEA na Escola",h:40,m:4,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:8,t:"Apoio Escolar na Educação Infantil Inclusiva",h:30,m:3,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},
-{n:9,t:"Ética, Postura e Conduta do Profissional de Apoio",h:20,m:2,v:"R$ 0,01",g:"Apoio Escolar e Cuidador",s:"✅ CONTEÚDO PRONTO"},
-{n:10,t:"Introdução ao Transtorno do Espectro Autista (TEA) na Escola",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:11,t:"Análise do Comportamento Aplicada (ABA) no Contexto Educacional",h:100,m:10,v:"R$ 20,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:12,t:"Manejo Comportamental e Regulação Emocional no Autismo",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:13,t:"Comunicação Alternativa e Aumentativa (CAA) e Método PECS",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:14,t:"Transtorno de Déficit de Atenção e Hiperatividade (TDAH) e Manejo em Sala",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:15,t:"Dislexia, Discalculia e Outros Transtornos Específicos de Aprendizagem",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:16,t:"TEA na Adolescência: Inclusão e Autonomia",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:17,t:"Seletividade Alimentar e Questões Sensoriais no TEA",h:30,m:3,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:18,t:"Crises, Comportamentos Desafiadores e Plano de Apoio",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:19,t:"Autismo e Inclusão na Educação Infantil",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},
-{n:20,t:"Atendimento Educacional Especializado (AEE) na Educação Básica",h:100,m:10,v:"R$ 20,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:21,t:"Elaboração de Plano Educacional Individualizado (PEI)",h:40,m:4,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:22,t:"AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI",h:40,m:4,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"✅ PRONTO PARA VENDER"},
-{n:23,t:"Desenho Universal para a Aprendizagem (DUA) e Adaptação Curricular",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:24,t:"Alfabetização e Letramento na Educação Especial",h:80,m:8,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:25,t:"Avaliação Diagnóstica e Adaptada na Perspectiva Inclusiva",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:26,t:"Ludicidade, Jogos e Brincadeiras Inclusivas",h:30,m:3,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:27,t:"Psicomotricidade e Desenvolvimento Infantil na Educação Especial",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:28,t:"Planejamento, Rotina e Organização do AEE",h:40,m:4,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:29,t:"Portfólio, Registro e Documentação do AEE",h:30,m:3,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:30,t:"AEE e Alfabetização: Estratégias Práticas",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:31,t:"Leitura, Escrita e Matemática Adaptadas",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},
-{n:32,t:"Educação Inclusiva para Estudantes com Deficiência Intelectual",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:33,t:"Educação Inclusiva para Estudantes com Deficiência Física e Mobilidade Reduzida",h:40,m:4,v:"R$ 8,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:34,t:"Surdez, Bilinguismo e Introdução à Libras no Contexto Escolar",h:80,m:8,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:35,t:"Deficiência Visual, Sistema Braille e Orientação e Mobilidade",h:80,m:8,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:36,t:"Surdocegueira e Deficiências Múltiplas",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:37,t:"Identificação e Enriquecimento Curricular em Altas Habilidades / Superdotação",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:38,t:"Síndrome de Down e Inclusão Escolar",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:39,t:"Paralisia Cerebral e Inclusão na Escola",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},
-{n:40,t:"Deficiência Auditiva, Implante Coclear e Inclusão",h:40,m:4,v:"R$ 8,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"}
-];
-const DOCS=["Plano de Atendimento Educacional Especializado (AEE)","Plano Educacional Individualizado (PEI)","Relatório de Acompanhamento do Estudante","Anamnese Psicopedagógica","Plano de Intervenção Psicopedagógica","Registro de Observação em Sala de Aula","Ficha de Encaminhamento para Avaliação","Termo de Autorização da Família","Checklist de Acessibilidade e Adaptações","Parecer Descritivo de Desenvolvimento","Estudo de Caso","Hipótese Diagnóstica","Ficha de Identificação","Ficha Mat","Relatório","Termo","Parecer","PAEE — Plano de Atendimento Educacional Especializado","Ficha de Avaliação Psicopedagógica e Neurodesenvolvimento"];
-let filtro='Todos';let alunos=[];let inscricao={};
-function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));let b=document.getElementById('b-'+id);if(b)b.classList.add('active');window.scrollTo(0,0);}
-function entrar(){let n=document.getElementById('regNome').value;if(!n){alert('Digite seu nome e e-mail para entrar, ou faça seu cadastro.');return;}document.getElementById('userBar').innerText='Olá, '+n+' • Sair';show('inicio');}
-function cadastrar(){let n=document.getElementById('regNome').value;if(!n||!document.getElementById('regCpf').value){alert('Preencha nome completo e CPF');return;}document.getElementById('userBar').innerText='Olá, '+n+' • Sair';alert('Cadastro feito! Agora você pode entrar.');show('inicio');}
-const temas=['Leitura','Matemática','Ciências','Arte','Jogos','Emoções','Escrita','Movimento','Inclusão'];
-let bib='';for(let i=1;i<=99;i++){let tema=temas[(i-1)%9];let com=i<=68;bib+=`<div class="item"><span class="tag">${com?'IMAGEM • '+tema.toUpperCase():'DOCUMENTO'}</span><h3>${tema} — material ${String(i).padStart(2,'0')}</h3><p>${tema} • ${com?'Com imagem':'Sem imagem'}</p><button class="btn" onclick="alert('Abrindo material ${i} — ${tema}')">Abrir material →</button></div>`;}
-document.getElementById('bibList').innerHTML=bib;
-let d='';DOCS.forEach(t=>{d+=`<div class="card"><b>${t}</b> <span class="tag">AEE • Modelo editável</span><br><br><label>Título do documento</label><input value="${t}"><label>Conteúdo do documento</label><textarea>Escreva aqui o conteúdo de “${t}”…</textarea><p><small>Modelo editável. Suas anotações ficam salvas nesta sessão.</small></p></div>`});
-document.getElementById('docList').innerHTML=d;
-const atvTemas=[['Leitura e interpretação','EF01LP01'],['Escrita criativa','EF02MA03'],['Números e quantidades','EF03CI02'],['Ciências e curiosidade','EF01AR04'],['Arte e expressão','EF02EF05'],['Corpo e movimento','EI03EO03'],['Convivência e emoções','EF04LP07'],['Música e ritmo','EF03MA09'],['Jogos e raciocínio','EF02GE04'],['Vida prática','EF01CI01']];
-const niveis=['Anos iniciais','Anos finais','Educação infantil'];
-let a='';for(let i=1;i<=100;i++){let [tema,bncc]=atvTemas[(i-1)%10];let niv=niveis[(i-1)%3];a+=`<div class="item"><span class="tag">${niv}</span><h3>Atividade ${String(i).padStart(3,'0')} • ${tema}</h3><p>BNCC: ${bncc}</p><p>Objetivo: desenvolver ${tema.toLowerCase()} com autonomia. Metodologia: conversa inicial, apoio visual e registro final.</p><button class="btn" onclick="alert('Atividade ${i} — ${tema} — BNCC ${bncc}')">Ver detalhes</button></div>`;}
-document.getElementById('atvList').innerHTML=a;
-function renderCursos(){let list=CURSOS.filter(c=>filtro==='Todos'||c.g===filtro);document.getElementById('cursoList').innerHTML=list.map(c=>`<div class="item"><span class="tag">CURSO ${c.n} • ${c.s}</span><h3>${c.t}</h3><p>${c.h}h • ${c.m} módulos • Valor: ${c.v}</p>${c.n===9?'<p>2 apostilas completas + 2 avaliações de 10 questões. Inscreva-se para estudar.</p>':'<p>Inscreva-se com nome completo e CPF para liberar o conteúdo.</p>'}<button class="btn" onclick="abrirCurso(${c.n})">Inscreva-se</button></div>`).join('');document.getElementById('lista40').innerHTML=CURSOS.map(c=>`<div style="padding:8px;border-bottom:1px solid #eee">${c.n} — ${c.t} • ${c.h}h • ${c.m} módulos • ${c.v} • ${c.g} <button class="btn" onclick="abrirCurso(${c.n})">Inscreva-se</button></div>`).join('');}
+const CURSOS=[{n:1,t:"Cuidador Escolar e Apoio à Inclusão",h:40,m:4,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:2,t:"Cuidador Escolar e Apoio à Inclusão - Completo",h:100,m:10,v:"R$ 20,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:3,t:"Atribuições do Profissional de Apoio Escolar (Lei Brasileira de Inclusão)",h:30,m:3,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:4,t:"Primeiros Socorros e Cuidados Básicos no Ambiente Escolar",h:30,m:3,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:5,t:"Higiene, Alimentação e Locomoção de Alunos com Deficiência",h:20,m:2,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:6,t:"Mediação Escolar e Acompanhamento Terapêutico",h:60,m:6,v:"R$ 10,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:7,t:"Cuidador de Crianças com TEA na Escola",h:40,m:4,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:8,t:"Apoio Escolar na Educação Infantil Inclusiva",h:30,m:3,v:"R$ 8,00",g:"Apoio Escolar e Cuidador",s:"Conteúdo em preparação"},{n:9,t:"Ética, Postura e Conduta do Profissional de Apoio",h:20,m:2,v:"R$ 0,01",g:"Apoio Escolar e Cuidador",s:"CONTEÚDO PRONTO"},{n:10,t:"Introdução ao Transtorno do Espectro Autista (TEA) na Escola",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:11,t:"Análise do Comportamento Aplicada (ABA) no Contexto Educacional",h:100,m:10,v:"R$ 20,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:12,t:"Manejo Comportamental e Regulação Emocional no Autismo",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:13,t:"Comunicação Alternativa e Aumentativa (CAA) e Método PECS",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:14,t:"Transtorno de Déficit de Atenção e Hiperatividade (TDAH) e Manejo em Sala",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:15,t:"Dislexia, Discalculia e Outros Transtornos Específicos de Aprendizagem",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:16,t:"TEA na Adolescência: Inclusão e Autonomia",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:17,t:"Seletividade Alimentar e Questões Sensoriais no TEA",h:30,m:3,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:18,t:"Crises, Comportamentos Desafiadores e Plano de Apoio",h:60,m:6,v:"R$ 10,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:19,t:"Autismo e Inclusão na Educação Infantil",h:40,m:4,v:"R$ 8,00",g:"TEA e Neurodivergências",s:"Conteúdo em preparação"},{n:20,t:"Atendimento Educacional Especializado (AEE) na Educação Básica",h:100,m:10,v:"R$ 20,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:21,t:"Elaboração de Plano Educacional Individualizado (PEI)",h:40,m:4,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:22,t:"AEE NA PRÁTICA — DO ENCAMINHAMENTO AO PEI",h:40,m:4,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"PRONTO PARA VENDER"},{n:23,t:"Desenho Universal para a Aprendizagem (DUA) e Adaptação Curricular",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:24,t:"Alfabetização e Letramento na Educação Especial",h:80,m:8,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:25,t:"Avaliação Diagnóstica e Adaptada na Perspectiva Inclusiva",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:26,t:"Ludicidade, Jogos e Brincadeiras Inclusivas",h:30,m:3,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:27,t:"Psicomotricidade e Desenvolvimento Infantil na Educação Especial",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:28,t:"Planejamento, Rotina e Organização do AEE",h:40,m:4,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:29,t:"Portfólio, Registro e Documentação do AEE",h:30,m:3,v:"R$ 8,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:30,t:"AEE e Alfabetização: Estratégias Práticas",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:31,t:"Leitura, Escrita e Matemática Adaptadas",h:60,m:6,v:"R$ 10,00",g:"Práticas Pedagógicas e AEE",s:"Conteúdo em preparação"},{n:32,t:"Educação Inclusiva para Estudantes com Deficiência Intelectual",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:33,t:"Educação Inclusiva para Estudantes com Deficiência Física e Mobilidade Reduzida",h:40,m:4,v:"R$ 8,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:34,t:"Surdez, Bilinguismo e Introdução à Libras no Contexto Escolar",h:80,m:8,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:35,t:"Deficiência Visual, Sistema Braille e Orientação e Mobilidade",h:80,m:8,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:36,t:"Surdocegueira e Deficiências Múltiplas",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:37,t:"Identificação e Enriquecimento Curricular em Altas Habilidades / Superdotação",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:38,t:"Síndrome de Down e Inclusão Escolar",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:39,t:"Paralisia Cerebral e Inclusão na Escola",h:60,m:6,v:"R$ 10,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"},{n:40,t:"Deficiência Auditiva, Implante Coclear e Inclusão",h:40,m:4,v:"R$ 8,00",g:"Deficiências Específicas e Altas Habilidades",s:"Conteúdo em preparação"}];
+const DOCS=["PEI","PAEE","Estudo de Caso","Hipótese","Anamnese","Ficha de Identificação","Relatório","Ficha Mat","Termo","Parecer","Ficha de Avaliação"];
+let filtro='Todos',alunos=[],inscricao={},logado=false;
+function show(id){if(!logado&&id!=='login'){alert('Faça login primeiro.');return;}document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));let b=document.getElementById('b-'+id);if(b)b.classList.add('active');window.scrollTo(0,0);}
+function abrirPlataforma(nome){logado=true;document.getElementById('menuPrincipal').classList.remove('hidden');document.getElementById('userBar').innerText='Olá, '+nome+' • Sair';document.getElementById('boasVindas').innerText='Olá, '+nome+'! Cada mente aprende do seu jeito.';show('inicio');}
+function entrar(){let e=document.getElementById('loginEmail').value,s=document.getElementById('loginSenha').value;if(!e||!s){alert('Digite e-mail e senha, ou faça cadastro.');return;}abrirPlataforma(document.getElementById('regNome').value||e.split('@')[0]);}
+function cadastrar(){let n=document.getElementById('regNome').value,cpf=document.getElementById('regCpf').value,em=document.getElementById('regEmail').value,s1=document.getElementById('regSenha').value,s2=document.getElementById('regSenha2').value;if(!n||!cpf||!em||!s1){alert('Preencha nome, CPF, e-mail e senha');return;}if(s1!==s2){alert('Senhas diferentes.');return;}alert('Cadastro feito! Bem-vinda, '+n+'!');abrirPlataforma(n);}
+function sair(){logado=false;document.getElementById('menuPrincipal').classList.add('hidden');document.getElementById('userBar').innerText='Entre para usar a plataforma.';document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById('login').classList.remove('hidden');}
+const temas=['Leitura','Matemática','Ciências','Arte','Jogos','Emoções','Escrita','Movimento','Inclusão'];let bib='';for(let i=1;i<=99;i++){let t=temas[(i-1)%9];bib+=`<div class="item"><span class="tag">${i<=68?'IMAGEM • '+t.toUpperCase():'DOCUMENTO'}</span><h3>${t} — material ${String(i).padStart(2,'0')}</h3><button class="btn" onclick="alert('Abrindo material ${i}')">Abrir material →</button></div>`;}document.getElementById('bibList').innerHTML=bib;
+let d='';DOCS.forEach(t=>{d+=`<div class="card"><b>${t}</b><br><input value="${t}"><textarea>Escreva aqui o conteúdo de ${t}…</textarea></div>`});document.getElementById('docList').innerHTML=d;
+const atvTemas=[['Leitura e interpretação','EF01LP01'],['Escrita criativa','EF02MA03'],['Números e quantidades','EF03CI02'],['Ciências e curiosidade','EF01AR04'],['Arte e expressão','EF02EF05'],['Corpo e movimento','EI03EO03'],['Convivência e emoções','EF04LP07'],['Música e ritmo','EF03MA09'],['Jogos e raciocínio','EF02GE04'],['Vida prática','EF01CI01']];const niveis=['Anos iniciais','Anos finais','Educação infantil'];let a='';for(let i=1;i<=100;i++){let [tema,bncc]=atvTemas[(i-1)%10];a+=`<div class="item"><span class="tag">${niveis[(i-1)%3]}</span><h3>Atividade ${String(i).padStart(3,'0')} • ${tema}</h3><p>BNCC: ${bncc}</p><button class="btn" onclick="alert('Atividade ${i}')">Ver detalhes</button></div>`;}document.getElementById('atvList').innerHTML=a;
+function renderCursos(){let list=CURSOS.filter(c=>filtro==='Todos'||c.g===filtro);document.getElementById('cursoList').innerHTML=list.map(c=>`<div class="item"><span class="tag">CURSO ${c.n} • ${c.s}</span><h3>${c.t}</h3><p>${c.h}h • ${c.m} módulos • Valor: ${c.v}</p><button class="btn" onclick="abrirCurso(${c.n})">Inscreva-se</button></div>`).join('');document.getElementById('lista40').innerHTML=CURSOS.map(c=>`<div style="padding:8px;border-bottom:1px solid #eee">${c.n} — ${c.t} • ${c.h}h • ${c.v} <button class="btn" onclick="abrirCurso(${c.n})">Inscreva-se</button></div>`).join('');}
 function filtrar(g){filtro=g;renderCursos();}
-function abrirCurso(n){let c=CURSOS.find(x=>x.n===n);document.getElementById('cursoAbertoTitulo').innerText='CURSO '+n+' — '+c.t;let mods='';for(let i=1;i<=c.m;i++){mods+=`<div class="item"><b>Módulo ${i} — Apostila ${i}</b><p>1 apostila + 1 avaliação com 10 questões. 10h.</p><button class="btn" onclick="alert('Módulo ${i} lido!')">Marcar como lida</button> <button class="btn btn2" onclick="fazerAval(${n},${i})">Responder avaliação ${i}</button></div>`;}
-document.getElementById('cursoAberto').innerHTML=`<p>${c.h}h • ${c.m} módulos • Valor: ${c.v}</p><label>Nome completo para inscrição</label><input id="insNome" placeholder="Nome completo"><label>CPF para o certificado</label><input id="insCpf" placeholder="CPF"><button class="btn" onclick="inscrever(${n})">Inscrever-se neste curso</button><div class="grid" style="margin-top:12px">${mods}</div><div class="card"><h4>Pagamento e Certificado</h4><p>Progresso: <span id="prog">0% • 0/${c.m} módulos • 0/${c.m} avaliações</span></p><p>Média para aprovar: 70% (7,0)</p><div class="pix">Pix Cora — Agência 0001 — Conta 2475521-9 — 403 - Cora SCFI<br>Chave: 44.009.446/0001-52 — Valor: ${c.v}<br><button class="btn" onclick="abrirPagamento(${n})">Emitir certificado — Abrir pagamento</button></div><div id="pagArea"></div><div id="certArea"></div></div>`;show('cursos');document.getElementById('areaCurso').scrollIntoView();}
-function inscrever(n){let nome=document.getElementById('insNome').value;let cpf=document.getElementById('insCpf').value;if(!nome||!cpf){alert('Preencha nome completo e CPF para liberar o conteúdo.');return;}inscricao[n]={nome,cpf,notas:[]};alert('Inscrição feita! '+nome+' — agora você pode estudar.');}
-function fazerAval(n,m){let nota=prompt('Avaliação '+m+' — digite sua nota de 0 a 10:','8');if(nota===null)return;if(!inscricao[n])inscricao[n]={nome:'Aluno',cpf:'',notas:[]};inscricao[n].notas.push(parseFloat(nota)||0);let media=inscricao[n].notas.reduce((a,b)=>a+b,0)/inscricao[n].notas.length;document.getElementById('prog').innerText=Math.round((inscricao[n].notas.length/CURSOS.find(c=>c.n===n).m)*100)+'% • '+inscricao[n].notas.length+' avaliações — Média: '+media.toFixed(1);alert('Avaliação '+m+' salva. Média atual: '+media.toFixed(1));}
-function abrirPagamento(n){let c=CURSOS.find(x=>x.n===n);let ins=inscricao[n];if(!ins||!ins.notas.length){alert('Faça a inscrição e responda as avaliações primeiro.');return;}let media=ins.notas.reduce((a,b)=>a+b,0)/ins.notas.length;if(media<7){alert('Média '+media.toFixed(1)+' — abaixo de 70%, certificado bloqueado.');return;}document.getElementById('pagArea').innerHTML=`<div class="pix" style="margin-top:12px"><h4>Pagamento — ${c.t} — ${c.v}</h4><p>QR Code Pix — Chave: 44.009.446/0001-52</p><p style="font-size:40px">⬛⬜⬛ Pix Cora</p><p>Pix Copia e Cola (só o CNPJ): <b>44.009.446/0001-52</b></p><button class="btn" onclick="navigator.clipboard.writeText('44.009.446/0001-52');alert('Copiado!')">Copiar Pix</button><br><br><button class="btn" onclick="window.open('https://wa.me/5582981163903','_blank')">Enviar comprovante no WhatsApp (82) 9 8116-3903</button><br><br><button class="btn btn2" onclick="confirmarPagamento(${n})">Já paguei — Confirmar pagamento</button><p>Status: <b id="statusPag">AGUARDANDO_PAGAMENTO</b></p><p><small>Na versão com Supabase + Cora, esse botão é o webhook da Cora que muda para PAGO automaticamente.</small></p></div>`;}
-function confirmarPagamento(n){document.getElementById('statusPag').innerText='PAGO';let c=CURSOS.find(x=>x.n===n);let ins=inscricao[n]||{nome:'Aluno',cpf:'',notas:[8]};let media=ins.notas.length?(ins.notas.reduce((a,b)=>a+b,0)/ins.notas.length).toFixed(1):'8.0';document.getElementById('certArea').innerHTML=`<div class="cert"><h2>MENTES EM MOVIMENTO — INCLUIR PARA DESENVOLVER</h2><p>Cada mente tem seu ritmo, cada criança tem seu potencial!</p><h3>CERTIFICADO</h3><p>Certificamos que <b>${ins.nome}</b><br>CPF: ${ins.cpf||'—'} concluiu o curso</p><h3>${c.t}</h3><p>Carga horária: ${c.h}h • Média final: ${media} • Aprovado (70%)</p><p>CERTIFICADO EMITIDO EM CONFORMIDADE COM O DECRETO FEDERAL Nº 5.154/2004</p><button class="btn" onclick="window.print()">Visualizar / Baixar Certificado</button></div>`;alert('Pagamento confirmado! Status: PAGO — Certificado liberado!');}
-function salvarAluno(){let nome=document.getElementById('aNome').value;if(!nome){alert('Preencha o nome completo do aluno');return;}alunos.push(nome);document.getElementById('totalAlunos').innerText=alunos.length;document.getElementById('listaAlunos').innerHTML=alunos.map(a=>`<div>${a}</div>`).join('');document.getElementById('selAluno').innerHTML='<option>Selecione um aluno…</option>'+alunos.map(a=>`<option>${a}</option>`).join('');alert('Aluno salvo!');}
+function abrirCurso(n){let c=CURSOS.find(x=>x.n===n);document.getElementById('cursoAbertoTitulo').innerText='CURSO '+n+' — '+c.t;let mods='';for(let i=1;i<=c.m;i++){mods+=`<div class="item"><b>Módulo ${i} — Apostila ${i}</b><p>1 apostila + 1 avaliação com 10 questões.</p><button class="btn" onclick="alert('Módulo ${i} lido!')">Marcar como lida</button> <button class="btn btn2" onclick="fazerAval(${n},${i})">Responder avaliação ${i}</button></div>`;}document.getElementById('cursoAberto').innerHTML=`<p>${c.h}h • ${c.m} módulos • Valor: ${c.v}</p><label>Nome completo</label><input id="insNome" placeholder="Nome completo"><label>CPF</label><input id="insCpf" placeholder="CPF"><button class="btn" onclick="inscrever(${n})">Inscrever-se neste curso</button><div class="grid" style="margin-top:12px">${mods}</div><div class="card"><h4>Pagamento e Certificado</h4><p>Progresso: <span id="prog">0% • 0/${c.m} módulos</span></p><p>Média para aprovar: 70% (7,0)</p><div class="pix">Pix Cora — Agência 0001 — Conta 2475521-9 — 403 - Cora SCFI<br>Chave: 44.009.446/0001-52 — Valor: ${c.v}<br><button class="btn" onclick="abrirPagamento(${n})">Emitir certificado — Abrir pagamento</button></div><div id="pagArea"></div><div id="certArea"></div></div>`;show('cursos');}
+function inscrever(n){let nome=document.getElementById('insNome').value,cpf=document.getElementById('insCpf').value;if(!nome||!cpf){alert('Preencha nome e CPF');return;}inscricao[n]={nome,cpf,notas:[]};alert('Inscrição feita! '+nome);}
+function fazerAval(n,m){let nota=prompt('Avaliação '+m+' — nota 0 a 10:','8');if(nota===null)return;if(!inscricao[n])inscricao[n]={nome:'Aluno',cpf:'',notas:[]};inscricao[n].notas.push(parseFloat(nota)||0);let media=inscricao[n].notas.reduce((a,b)=>a+b,0)/inscricao[n].notas.length;document.getElementById('prog').innerText=Math.round((inscricao[n].notas.length/CURSOS.find(c=>c.n===n).m)*100)+'% • Média: '+media.toFixed(1);}
+function abrirPagamento(n){let c=CURSOS.find(x=>x.n===n),ins=inscricao[n];if(!ins||!ins.notas.length){alert('Faça inscrição e avaliação primeiro.');return;}let media=ins.notas.reduce((a,b)=>a+b,0)/ins.notas.length;if(media<7){alert('Média '+media.toFixed(1)+' — abaixo de 70%, bloqueado.');return;}document.getElementById('pagArea').innerHTML=`<div class="pix" style="margin-top:12px"><h4>Pagamento — ${c.t} — ${c.v}</h4><p>Pix Copia e Cola: <b>44.009.446/0001-52</b></p><button class="btn" onclick="navigator.clipboard.writeText('44.009.446/0001-52');alert('Copiado!')">Copiar Pix</button><br><br><button class="btn" onclick="window.open('https://wa.me/5582981163903','_blank')">Enviar comprovante no WhatsApp</button><br><br><button class="btn btn2" onclick="confirmarPagamento(${n})">Já paguei — Confirmar pagamento</button><p>Status: <b id="statusPag">AGUARDANDO_PAGAMENTO</b></p></div>`;}
+function confirmarPagamento(n){document.getElementById('statusPag').innerText='PAGO';let c=CURSOS.find(x=>x.n===n),ins=inscricao[n]||{nome:'Aluno',cpf:'',notas:[8]};let media=ins.notas.length?(ins.notas.reduce((a,b)=>a+b,0)/ins.notas.length).toFixed(1):'8.0';document.getElementById('certArea').innerHTML=`<div class="cert"><h2>MENTES EM MOVIMENTO — INCLUIR PARA DESENVOLVER</h2><p>Cada mente tem seu ritmo, cada criança tem seu potencial!</p><h3>CERTIFICADO</h3><p>Certificamos que <b>${ins.nome}</b><br>CPF: ${ins.cpf} concluiu o curso</p><h3>${c.t}</h3><p>Carga horária: ${c.h}h • Média final: ${media} • Aprovado (70%)</p><p>CERTIFICADO EMITIDO EM CONFORMIDADE COM O DECRETO FEDERAL Nº 5.154/2004</p><button class="btn" onclick="window.print()">Visualizar / Baixar Certificado</button></div>`;alert('Pagamento confirmado! Certificado liberado!');}
+function salvarAluno(){let nome=document.getElementById('aNome').value;if(!nome){alert('Preencha o nome');return;}alunos.push(nome);document.getElementById('totalAlunos').innerText=alunos.length;document.getElementById('listaAlunos').innerHTML=alunos.map(a=>`<div>${a}</div>`).join('');document.getElementById('selAluno').innerHTML='<option>Selecione um aluno…</option>'+alunos.map(a=>`<option>${a}</option>`).join('');alert('Aluno salvo!');}
 renderCursos();show('login');
 </script>
 </body>
