@@ -48,18 +48,15 @@ footer{text-align:center;padding:20px;color:#666;font-size:13px}
 <button class="btn" onclick="inscrever('Adaptação Curricular na Prática',8.00)">Inscrever-se</button>
 </div>
 </div>
-
 <div class="wrap hidden" id="tela-inscricao">
 <div class="card">
 <h2 id="curso-nome">Inscrição</h2>
-<p>Preencha para liberar os módulos:</p>
 <input id="nome" placeholder="Nome completo">
 <input id="cpf" placeholder="CPF">
 <button class="btn" onclick="confirmarInscricao()">Confirmar inscrição e abrir módulos</button>
 <button class="btn2" onclick="voltar()">Voltar</button>
 </div>
 </div>
-
 <div class="wrap hidden" id="tela-curso">
 <div class="card">
 <h2 id="curso-aberto">Curso</h2>
@@ -67,26 +64,23 @@ footer{text-align:center;padding:20px;color:#666;font-size:13px}
 <button class="btn" onclick="lerModulo(1)">Ler Módulo 1</button>
 <button class="btn" onclick="lerModulo(2)" style="margin-top:8px">Ler Módulo 2</button>
 <div id="modulo-texto" class="hidden" style="margin-top:12px;background:#f9f5ff;padding:12px;border-radius:10px">
-<p><b>Conteúdo do módulo:</b> Este é o conteúdo da apostila. Aqui o aluno estuda em tela cheia, com o mesmo conteúdo da apostila em PDF.</p>
+<p><b>Conteúdo do módulo:</b> Conteúdo da apostila em tela cheia.</p>
 <button class="btn" onclick="fazerAvaliacao()">Fazer avaliação</button>
 </div>
 </div>
 </div>
-
 <div class="wrap hidden" id="tela-avaliacao">
 <div class="card">
 <h2>Avaliação</h2>
-<p>10 perguntas de múltipla escolha • Precisa de 70% para aprovar</p>
-<p>1) O que é AEE?<br><input placeholder="Sua resposta"></p>
+<p>10 perguntas • Precisa de 70% para aprovar</p>
 <button class="btn" onclick="irPagamento()">Finalizar avaliação e ir para pagamento</button>
 </div>
 </div>
-
 <div class="wrap hidden" id="tela-pagamento">
 <div class="card">
 <h2>PAGAMENTO COM CERTIFICADO</h2>
 <p id="pag-valor">Valor: R$ 0,00</p>
-<div class="qr">QR CODE PIX<br>CORA<br>44.009.446/0001-52<br>Escaneie para pagar</div>
+<div class="qr">QR CODE PIX<br>CORA<br>44.009.446/0001-52</div>
 <p>Pix Copia e Cola:</p>
 <input readonly value="00020126580014br.gov.bcb.pix01364400944600015252040000530398654040.015802BR5913MENTES EM MOVIMENTO6009SAO PAULO62070503***6304">
 <p id="status-pag" style="font-weight:bold;color:#b71c1c">Status: AGUARDANDO PAGAMENTO...</p>
@@ -95,12 +89,9 @@ footer{text-align:center;padding:20px;color:#666;font-size:13px}
 <p><b>Pagamento confirmado! Certificado liberado!</b></p>
 <button class="btn" onclick="alert('Certificado A4 frente e verso pronto para baixar!')">Baixar Certificado</button>
 </div>
-<p style="font-size:13px">Após o pagamento, envie o comprovante no WhatsApp (82) 9 8116-3903</p>
 </div>
 </div>
-
 <footer>Plataforma: MENTES EM MOVIMENTO — INCLUIR PARA DESENVOLVER<br>CERTIFICADO EM CONFORMIDADE COM O DECRETO FEDERAL Nº 5.154/2004</footer>
-
 <script>
 let cursoAtual="";let valorAtual=0;
 function inscrever(curso,valor){cursoAtual=curso;valorAtual=valor;document.getElementById('curso-nome').innerText='Inscrição - '+curso;mostrar('tela-inscricao');}
